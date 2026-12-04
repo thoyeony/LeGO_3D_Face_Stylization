@@ -157,7 +157,7 @@ def train(
                 elif l2_mode == "Zero":
                     LAMBDA_2 = 0
                 else:
-                    assert True, "Mode Error"
+                    raise ValueError(f"Unknown l2_mode: {l2_mode}")
                     
                 start_time = time.time()
                 
@@ -235,7 +235,7 @@ def train(
                     
                 
                 else: 
-                    assert True, "Mode Error"
+                    raise ValueError(f"Unknown normal_mode: {normal_mode}")
     
                 cos_normal_loss = (1. - cosSim(normal_ref_style,normal_sample_style))*LAMBDA_REG
                 
